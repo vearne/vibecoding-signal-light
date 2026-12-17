@@ -496,7 +496,7 @@ final class StatusInfoViewController: NSViewController {
 
         let summaryRow = NSStackView()
         summaryRow.orientation = .horizontal
-        summaryRow.spacing = 18
+        summaryRow.spacing = 12
         summaryRow.alignment = .bottom
 
         let summaryStack = NSStackView()
@@ -507,13 +507,13 @@ final class StatusInfoViewController: NSViewController {
         quotaSummaryValue.font = NSFont.monospacedDigitSystemFont(ofSize: 34, weight: .semibold)
         quotaSummaryValue.textColor = .labelColor
         quotaSummaryValue.lineBreakMode = .byClipping
-        quotaSummaryValue.widthAnchor.constraint(equalToConstant: 132).isActive = true
+        quotaSummaryValue.widthAnchor.constraint(equalToConstant: 150).isActive = true
         summaryStack.addArrangedSubview(quotaSummaryValue)
 
         quotaSummaryLabel.font = NSFont.systemFont(ofSize: 11, weight: .medium)
         quotaSummaryLabel.textColor = .secondaryLabelColor
         quotaSummaryLabel.lineBreakMode = .byTruncatingTail
-        quotaSummaryLabel.widthAnchor.constraint(equalToConstant: 132).isActive = true
+        quotaSummaryLabel.widthAnchor.constraint(equalToConstant: 150).isActive = true
         summaryStack.addArrangedSubview(quotaSummaryLabel)
 
         let windowsStack = NSStackView()
