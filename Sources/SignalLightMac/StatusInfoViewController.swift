@@ -1,6 +1,15 @@
 import AppKit
 import SignalLightShared
 
+/// 文本被截断时，鼠标悬停可通过浮动提示查看完整内容。
+private final class TooltipTextField: NSTextField {
+    override var stringValue: String {
+        didSet {
+            toolTip = stringValue.isEmpty ? nil : stringValue
+        }
+    }
+}
+
 final class StatusInfoViewController: NSViewController {
     private enum QuotaProvider {
         case cursor
@@ -20,9 +29,9 @@ final class StatusInfoViewController: NSViewController {
     private let updatedValue = NSTextField(labelWithString: "")
     private let directoryValue = NSTextField(labelWithString: "")
     private let quotaTitleValue = NSTextField(labelWithString: "Cursor 额度")
-    private let quotaStatusValue = NSTextField(labelWithString: "")
+    private let quotaStatusValue = TooltipTextField(labelWithString: "")
     private let quotaSummaryValue = NSTextField(labelWithString: "")
-    private let quotaSummaryLabel = NSTextField(labelWithString: "")
+    private let quotaSummaryLabel = TooltipTextField(labelWithString: "")
     private let quotaPrimaryRow = QuotaWindowRowView(title: "Auto")
     private let quotaSecondaryRow = QuotaWindowRowView(title: "API")
     private let onPreferredSourceUpdate: (PreferredAgentSource) throws -> Void
@@ -487,7 +496,7 @@ final class StatusInfoViewController: NSViewController {
 
         let summaryRow = NSStackView()
         summaryRow.orientation = .horizontal
-        summaryRow.spacing = 18
+        summaryRow.spacing = 12
         summaryRow.alignment = .bottom
 
         let summaryStack = NSStackView()
@@ -498,13 +507,13 @@ final class StatusInfoViewController: NSViewController {
         quotaSummaryValue.font = NSFont.monospacedDigitSystemFont(ofSize: 34, weight: .semibold)
         quotaSummaryValue.textColor = .labelColor
         quotaSummaryValue.lineBreakMode = .byClipping
-        quotaSummaryValue.widthAnchor.constraint(equalToConstant: 132).isActive = true
+        quotaSummaryValue.widthAnchor.constraint(equalToConstant: 150).isActive = true
         summaryStack.addArrangedSubview(quotaSummaryValue)
 
         quotaSummaryLabel.font = NSFont.systemFont(ofSize: 11, weight: .medium)
         quotaSummaryLabel.textColor = .secondaryLabelColor
         quotaSummaryLabel.lineBreakMode = .byTruncatingTail
-        quotaSummaryLabel.widthAnchor.constraint(equalToConstant: 132).isActive = true
+        quotaSummaryLabel.widthAnchor.constraint(equalToConstant: 150).isActive = true
         summaryStack.addArrangedSubview(quotaSummaryLabel)
 
         let windowsStack = NSStackView()

@@ -127,7 +127,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             config: config,
             stateStore: stateStore
         )
+        // 应用处于激活状态时 tooltip 才会显示（无 Dock 图标时默认不激活）
+        NSApp.activate(ignoringOtherApps: true)
         popover.show(relativeTo: statusItem.button!.bounds, of: statusItem.button!, preferredEdge: .minY)
+        popover.contentViewController?.view.window?.makeKey()
         settingsPopover = popover
     }
 
